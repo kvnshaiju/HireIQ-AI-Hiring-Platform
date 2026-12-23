@@ -1,4 +1,4 @@
-# HireIQ — AI-Powered Hiring Platform
+# HireIQ â€” AI-Powered Hiring Platform
 
 > A production-ready, full-stack AI hiring platform that replaces traditional ATS systems like Greenhouse and Lever. Built with React, Node.js, Python, and GPT-4o.
 
@@ -11,9 +11,9 @@
 3. [Tech Stack](#3-tech-stack)
 4. [Features](#4-features)
 5. [How to Run (Current Setup)](#5-how-to-run-current-setup)
-6. [Backend — Part 1: API Server & Authentication](#6-backend--part-1-api-server--authentication)
-7. [Backend — Part 2: AI Services Layer](#7-backend--part-2-ai-services-layer)
-8. [Backend — Part 3: Database, Queues & Email](#8-backend--part-3-database-queues--email)
+6. [Backend  Part 1: API Server & Authentication](#6-backend--part-1-api-server--authentication)
+7. [Backend  Part 2: AI Services Layer](#7-backend--part-2-ai-services-layer)
+8. [Backend  Part 3: Database, Queues & Email](#8-backend--part-3-database-queues--email)
 9. [Frontend Architecture](#9-frontend-architecture)
 10. [Role-Based Access Control](#10-role-based-access-control)
 11. [API Reference](#11-api-reference)
@@ -51,42 +51,42 @@ Traditional hiring is slow, biased, and manual:
 ## 2. System Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        BROWSER                                   │
-│              React 18 + Vite + TailwindCSS                      │
-│         Recruiter Dashboard  |  Candidate Portal                │
-└──────────────────────┬──────────────────────────────────────────┘
-                       │ HTTP / WebSocket
-┌──────────────────────▼──────────────────────────────────────────┐
-│                   NODE.JS API SERVER                             │
-│              Fastify v4 + TypeScript                            │
-│   Auth │ Jobs │ Applications │ Interviews │ Analytics           │
-│              JWT + bcrypt + Zod validation                      │
-└──────┬───────────────┬────────────────────┬─────────────────────┘
-       │               │                    │
-┌──────▼──────┐ ┌──────▼──────┐ ┌──────────▼──────────┐
-│  PostgreSQL  │ │    Redis    │ │   Python AI Service  │
-│  (Neon.tech) │ │  (Upstash)  │ │   FastAPI + GPT-4o  │
-│  Prisma ORM  │ │  BullMQ     │ │   Pinecone Vectors  │
-└─────────────┘ └─────────────┘ └─────────────────────┘
-                                          │
-                               ┌──────────▼──────────┐
-                               │     OpenAI API       │
-                               │  GPT-4o + Embeddings │
-                               └─────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                        BROWSER                                   â”‚
+â”‚              React 18 + Vite + TailwindCSS                      â”‚
+â”‚         Recruiter Dashboard  |  Candidate Portal                â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                       â”‚ HTTP / WebSocket
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                   NODE.JS API SERVER                             â”‚
+â”‚              Fastify v4 + TypeScript                            â”‚
+â”‚   Auth â”‚ Jobs â”‚ Applications â”‚ Interviews â”‚ Analytics           â”‚
+â”‚              JWT + bcrypt + Zod validation                      â”‚
+â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+       â”‚               â”‚                    â”‚
+â”Œâ”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â” â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚  PostgreSQL  â”‚ â”‚    Redis    â”‚ â”‚   Python AI Service  â”‚
+â”‚  (Neon.tech) â”‚ â”‚  (Upstash)  â”‚ â”‚   FastAPI + GPT-4o  â”‚
+â”‚  Prisma ORM  â”‚ â”‚  BullMQ     â”‚ â”‚   Pinecone Vectors  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                          â”‚
+                               â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                               â”‚     OpenAI API       â”‚
+                               â”‚  GPT-4o + Embeddings â”‚
+                               â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
-### Data Flow — Resume Submission
+### Data Flow â€” Resume Submission
 
 ```
 Candidate uploads resume
-        ↓
-API receives file → validates (PDF/DOCX, <10MB)
-        ↓
+        â†“
+API receives file â†’ validates (PDF/DOCX, <10MB)
+        â†“
 File saved to local disk (uploads/resumes/)
-        ↓
+        â†“
 BullMQ job queued (async, non-blocking)
-        ↓
+        â†“
 Worker picks up job:
   1. Read file from disk
   2. Call Python AI: parse resume (GPT-4o extraction)
@@ -94,8 +94,8 @@ Worker picks up job:
   4. Upsert to Pinecone vector DB
   5. Compute hybrid match score vs job
   6. Save AI evaluation to PostgreSQL
-  7. Update application status → SCREENED
-        ↓
+  7. Update application status â†’ SCREENED
+        â†“
 Recruiter sees ranked candidates in Kanban pipeline
 ```
 
@@ -160,25 +160,25 @@ Recruiter sees ranked candidates in Kanban pipeline
 ## 4. Features
 
 ### For Recruiters
-- **Job Management** — Create, edit, publish jobs with multi-step form
-- **AI JD Optimizer** — Scans job descriptions for bias, rewrites them to be more inclusive
-- **Candidate Pipeline** — Kanban board (Applied → Screened → Shortlisted → Interviewing → Offer)
-- **AI Resume Screening** — Automatic parsing, skill extraction, and 5-dimension scoring
-- **Semantic Matching** — Hybrid score: 55% semantic similarity + 45% skill coverage
-- **AI Interview Scheduling** — One click schedules interview + sends email invite to candidate
-- **Interview Evaluation** — AI evaluates completed interviews across 5 dimensions
-- **Bias Monitoring** — EEOC 4/5ths rule applied to selection pass rates by source
-- **Analytics Dashboard** — Hiring funnel, applications over time, source breakdown, bias reports
-- **Candidate Feedback** — AI generates personalized rejection messages (bias-safe)
-- **Recruiter Copilot** — AI reasoning shown next to every score
+- **Job Management** â€” Create, edit, publish jobs with multi-step form
+- **AI JD Optimizer** â€” Scans job descriptions for bias, rewrites them to be more inclusive
+- **Candidate Pipeline** â€” Kanban board (Applied â†’ Screened â†’ Shortlisted â†’ Interviewing â†’ Offer)
+- **AI Resume Screening** â€” Automatic parsing, skill extraction, and 5-dimension scoring
+- **Semantic Matching** â€” Hybrid score: 55% semantic similarity + 45% skill coverage
+- **AI Interview Scheduling** â€” One click schedules interview + sends email invite to candidate
+- **Interview Evaluation** â€” AI evaluates completed interviews across 5 dimensions
+- **Bias Monitoring** â€” EEOC 4/5ths rule applied to selection pass rates by source
+- **Analytics Dashboard** â€” Hiring funnel, applications over time, source breakdown, bias reports
+- **Candidate Feedback** â€” AI generates personalized rejection messages (bias-safe)
+- **Recruiter Copilot** â€” AI reasoning shown next to every score
 
 ### For Candidates
-- **Browse Jobs** — See all open positions across all companies
-- **Apply with Resume** — Upload PDF/DOCX, AI processes it automatically
-- **My Applications** — Track status, see AI match scores and evaluation breakdown
-- **AI Interview** — Conversational AI interview via chat interface
-- **My Profile** — Manage skills, upload resume, see extracted data
-- **Email Notifications** — Verification, interview invites, offer notifications
+- **Browse Jobs** â€” See all open positions across all companies
+- **Apply with Resume** â€” Upload PDF/DOCX, AI processes it automatically
+- **My Applications** â€” Track status, see AI match scores and evaluation breakdown
+- **AI Interview** â€” Conversational AI interview via chat interface
+- **My Profile** â€” Manage skills, upload resume, see extracted data
+- **Email Notifications** â€” Verification, interview invites, offer notifications
 
 ### AI Capabilities
 - Resume parsing with GPT-4o (structured JSON extraction)
@@ -205,7 +205,7 @@ Recruiter sees ranked candidates in Kanban pipeline
 - **Email**: Gmail SMTP (`kartheesanjs26@gmail.com`)
 - **OpenAI**: API key configured (check quota at platform.openai.com)
 
-### Step 1 — Start the API Server
+### Step 1 â€” Start the API Server
 
 Open **Terminal 1**:
 ```powershell
@@ -214,12 +214,12 @@ npm run dev
 ```
 Expected output:
 ```
-🚀 HireIQ API running on port 3001
-✅ Email: real SMTP connected  host=smtp.gmail.com
+ðŸš€ HireIQ API running on port 3001
+âœ… Email: real SMTP connected  host=smtp.gmail.com
 Redis connected
 ```
 
-### Step 2 — Start the AI Service
+### Step 2 â€” Start the AI Service
 
 Open **Terminal 2**:
 ```powershell
@@ -229,12 +229,12 @@ python -m uvicorn main:app --reload --port 8001
 ```
 Expected output:
 ```
-✅ OpenAI connection verified
-✅ AI Service ready
+âœ… OpenAI connection verified
+âœ… AI Service ready
 Uvicorn running on http://127.0.0.1:8001
 ```
 
-### Step 3 — Start the Frontend
+### Step 3 â€” Start the Frontend
 
 Open **Terminal 3**:
 ```powershell
@@ -244,10 +244,10 @@ npm run dev
 Expected output:
 ```
 VITE v5.x  ready in 283ms
-➜  Local:   http://localhost:5173/
+âžœ  Local:   http://localhost:5173/
 ```
 
-### Step 4 — Open the App
+### Step 4 â€” Open the App
 
 Go to **http://localhost:5173**
 
@@ -291,7 +291,7 @@ npm run db:seed
 
 ---
 
-## 6. Backend — Part 1: API Server & Authentication
+## 6. Backend â€” Part 1: API Server & Authentication
 
 > **Teammate 1 covers this section in the presentation.**
 
@@ -306,9 +306,9 @@ The API server is the central hub of HireIQ. It handles all HTTP requests from t
 ### Why Fastify?
 
 Fastify was chosen over Express for three reasons:
-1. **Performance** — Fastify is 2-3x faster than Express due to its schema-based serialization
-2. **TypeScript-first** — Built-in TypeScript support with full type inference
-3. **Plugin ecosystem** — Official plugins for JWT, CORS, WebSocket, multipart uploads
+1. **Performance** â€” Fastify is 2-3x faster than Express due to its schema-based serialization
+2. **TypeScript-first** â€” Built-in TypeScript support with full type inference
+3. **Plugin ecosystem** â€” Official plugins for JWT, CORS, WebSocket, multipart uploads
 
 ### Server Bootstrap (`server.ts`)
 
@@ -338,13 +338,13 @@ HireIQ uses **JWT (JSON Web Tokens)** for stateless authentication.
 #### Registration Flow
 ```
 POST /api/v1/auth/register
-  → Validate input (Zod schema)
-  → Check email uniqueness
-  → Hash password (bcrypt, 12 rounds)
-  → Generate email verification token (crypto.randomBytes(32))
-  → Create user + org (if recruiter)
-  → Send verification email
-  → Return JWT token + user object
+  â†’ Validate input (Zod schema)
+  â†’ Check email uniqueness
+  â†’ Hash password (bcrypt, 12 rounds)
+  â†’ Generate email verification token (crypto.randomBytes(32))
+  â†’ Create user + org (if recruiter)
+  â†’ Send verification email
+  â†’ Return JWT token + user object
 ```
 
 #### JWT Payload Structure
@@ -380,22 +380,22 @@ fastify.post('/jobs', {
 
 #### Email Verification Flow
 ```
-Register → email sent with token (24h expiry)
-  ↓
+Register â†’ email sent with token (24h expiry)
+  â†“
 POST /auth/verify-email { token }
-  → Find user by emailVerifyToken
-  → Check expiry
-  → Set isEmailVerified = true
-  → Send welcome email
-  ↓
+  â†’ Find user by emailVerifyToken
+  â†’ Check expiry
+  â†’ Set isEmailVerified = true
+  â†’ Send welcome email
+  â†“
 POST /auth/forgot-password { email }
-  → Generate reset token (1h expiry)
-  → Send reset email
-  ↓
+  â†’ Generate reset token (1h expiry)
+  â†’ Send reset email
+  â†“
 POST /auth/reset-password { token, password }
-  → Validate token + expiry
-  → Hash new password
-  → Clear reset token
+  â†’ Validate token + expiry
+  â†’ Hash new password
+  â†’ Clear reset token
 ```
 
 ### Jobs API (`routes/jobs.ts`)
@@ -420,10 +420,10 @@ The jobs module handles the full lifecycle of job postings.
 
 ```typescript
 // Recruiters see only their org's jobs
-GET /jobs → WHERE orgId = request.jwtUser.orgId
+GET /jobs â†’ WHERE orgId = request.jwtUser.orgId
 
 // Candidates see all open jobs across all orgs
-GET /jobs/public → WHERE status = 'OPEN'
+GET /jobs/public â†’ WHERE status = 'OPEN'
 ```
 
 This separation ensures recruiters can't see competitor job data while candidates can browse all opportunities.
@@ -436,26 +436,26 @@ Handles the full application lifecycle from submission to decision.
 ```typescript
 POST /applications (multipart/form-data)
   1. Validate file (PDF/DOCX, <10MB)
-  2. Save to disk → get file key
+  2. Save to disk â†’ get file key
   3. Create Application record (status: APPLIED)
-  4. Enqueue BullMQ job → return 202 Accepted immediately
+  4. Enqueue BullMQ job â†’ return 202 Accepted immediately
   // AI processing happens asynchronously in background
 ```
 
-This is critical — **we never block an HTTP request with an LLM call**. The API returns in ~200ms while AI processing happens in the background over 5-15 seconds.
+This is critical â€” **we never block an HTTP request with an LLM call**. The API returns in ~200ms while AI processing happens in the background over 5-15 seconds.
 
 ### Candidates API (`routes/candidates.ts`)
 
-Dual-purpose route — serves both recruiters and candidates:
+Dual-purpose route â€” serves both recruiters and candidates:
 
 ```typescript
 // Recruiter: see all candidates who applied to their org's jobs
-GET /candidates → aggregates across all org jobs
+GET /candidates â†’ aggregates across all org jobs
 
 // Candidate: manage own profile
-GET  /candidates/me        → own profile
-POST /candidates/me/resume → upload resume
-POST /candidates/me/skills → add skill
+GET  /candidates/me        â†’ own profile
+POST /candidates/me/resume â†’ upload resume
+POST /candidates/me/skills â†’ add skill
 ```
 
 ### Analytics API (`routes/analytics.ts`)
@@ -463,16 +463,16 @@ POST /candidates/me/skills → add skill
 Aggregates hiring data for the recruiter dashboard:
 
 ```typescript
-GET /analytics/overview → {
+GET /analytics/overview â†’ {
   totalJobs, totalApplications, avgMatchScore,
   offerAcceptanceRate, hiringFunnelData, topSources, recentActivity
 }
 
-GET /analytics/bias → per-job EEOC fairness reports
+GET /analytics/bias â†’ per-job EEOC fairness reports
 
-GET /analytics/predictions/:jobId → AI success predictions per candidate
+GET /analytics/predictions/:jobId â†’ AI success predictions per candidate
 
-GET /analytics/applications-over-time → time series data (last 90 days)
+GET /analytics/applications-over-time â†’ time series data (last 90 days)
 ```
 
 ### Input Validation with Zod
@@ -511,24 +511,24 @@ All API errors follow a consistent structure:
 ```
 
 HTTP status codes used correctly:
-- `200` — Success
-- `201` — Created
-- `202` — Accepted (async job queued)
-- `400` — Validation error
-- `401` — Not authenticated
-- `403` — Authenticated but not authorized
-- `404` — Resource not found
-- `409` — Conflict (duplicate email, duplicate application)
-- `500` — Server error
+- `200` â€” Success
+- `201` â€” Created
+- `202` â€” Accepted (async job queued)
+- `400` â€” Validation error
+- `401` â€” Not authenticated
+- `403` â€” Authenticated but not authorized
+- `404` â€” Resource not found
+- `409` â€” Conflict (duplicate email, duplicate application)
+- `500` â€” Server error
 
 ---
-## 7. Backend � Part 2: AI Services Layer
+## 7. Backend — Part 2: AI Services Layer
 
 > **Teammate 2 covers this section in the presentation.**
 
 ### Overview
 
-The AI Services Layer is a separate Python microservice that handles all machine learning and LLM operations. It is completely decoupled from the Node.js API � they communicate over HTTP.
+The AI Services Layer is a separate Python microservice that handles all machine learning and LLM operations. It is completely decoupled from the Node.js API — they communicate over HTTP.
 
 **Technology:** Python 3.11 + FastAPI + OpenAI SDK + Pinecone
 
@@ -546,7 +546,7 @@ Python has the best ecosystem for AI/ML:
 - scikit-learn for cosine similarity
 - Pinecone's Python client is more mature
 
-Separating it also means the AI service can be scaled independently � if resume processing becomes a bottleneck, you can run multiple AI service instances without touching the API.
+Separating it also means the AI service can be scaled independently — if resume processing becomes a bottleneck, you can run multiple AI service instances without touching the API.
 
 ### Service Architecture
 
@@ -555,11 +555,11 @@ apps/ai/
 +-- main.py                    # FastAPI app, startup events
 +-- config.py                  # Environment config
 +-- routers/
-�   +-- resume.py              # Resume parsing + evaluation
-�   +-- matching.py            # Semantic matching + ranking
-�   +-- interview.py           # AI interview bot
-�   +-- jd_optimizer.py        # Job description analysis
-�   +-- analytics.py           # Bias monitoring + predictions
+¦   +-- resume.py              # Resume parsing + evaluation
+¦   +-- matching.py            # Semantic matching + ranking
+¦   +-- interview.py           # AI interview bot
+¦   +-- jd_optimizer.py        # Job description analysis
+¦   +-- analytics.py           # Bias monitoring + predictions
 +-- services/
     +-- resume_pipeline.py     # Core resume processing logic
     +-- matching_engine.py     # Hybrid scoring algorithm
@@ -593,7 +593,7 @@ def extract_text(file_bytes: bytes, mime_type: str) -> str:
 async def process_resume(file_bytes, mime_type):
     raw_text = extract_text(file_bytes, mime_type)
 
-    # Run BOTH concurrently � saves ~2 seconds
+    # Run BOTH concurrently — saves ~2 seconds
     extraction_task = asyncio.create_task(extract_resume_data(raw_text))
     embedding_task  = asyncio.create_task(get_embedding(raw_text))
 
@@ -651,7 +651,7 @@ The matching engine computes how well a candidate fits a job using a **hybrid sc
 #### Hybrid Score Formula
 
 ```
-Overall Score = (0.55 � Semantic Score) + (0.45 � Skill Coverage)
+Overall Score = (0.55 × Semantic Score) + (0.45 × Skill Coverage)
 ```
 
 **Why hybrid?**
@@ -678,7 +678,7 @@ def compute_skill_coverage(candidate_skills, required_skills):
     matched_weight = 0
 
     for skill in required_skills:
-        # Fuzzy matching � "Node" matches "Node.js"
+        # Fuzzy matching — "Node" matches "Node.js"
         is_matched = any(
             skill["name"].lower() in cs.lower() or
             cs.lower() in skill["name"].lower()
@@ -762,7 +762,7 @@ EVALUATION_PROMPT = """Evaluate across 5 dimensions (0-100):
 For each dimension, cite a SPECIFIC QUOTE from the transcript as evidence."""
 ```
 
-This ensures **explainability** � every score has a reason backed by what the candidate actually said.
+This ensures **explainability** — every score has a reason backed by what the candidate actually said.
 
 ### Job Description Analyzer (`services/jd_analyzer.py`)
 
@@ -828,7 +828,7 @@ def apply_four_fifths_rule(pass_rates):
     return flags
 ```
 
-**Example:** If LinkedIn candidates pass at 60% and direct applicants pass at 30%, the disparity ratio is 0.5 � below the 0.8 threshold � flagged as high severity.
+**Example:** If LinkedIn candidates pass at 60% and direct applicants pass at 30%, the disparity ratio is 0.5 — below the 0.8 threshold — flagged as high severity.
 
 ### Feedback Generator (`services/feedback_generator.py`)
 
@@ -871,13 +871,13 @@ All expensive AI calls are cached in Redis:
 This means if the same resume is submitted twice, the second processing is nearly instant.
 
 ---
-## 8. Backend � Part 3: Database, Queues & Email
+## 8. Backend — Part 3: Database, Queues & Email
 
 > **Teammate 3 covers this section in the presentation.**
 
 ### Overview
 
-This section covers the data persistence layer, asynchronous job processing, and the email notification system � the infrastructure that keeps HireIQ reliable and scalable.
+This section covers the data persistence layer, asynchronous job processing, and the email notification system — the infrastructure that keeps HireIQ reliable and scalable.
 
 ### Database Design (PostgreSQL + Prisma)
 
@@ -914,7 +914,7 @@ model Organization {
 `
 Every recruiter belongs to an org. Jobs are org-scoped. Candidates are global (no org).
 
-**Application � the central entity:**
+**Application — the central entity:**
 `prisma
 model Application {
   id                String            @id @default(uuid())
@@ -931,7 +931,7 @@ model Application {
 }
 `
 
-**AI Evaluation � explainability built in:**
+**AI Evaluation — explainability built in:**
 `prisma
 model AIEvaluation {
   id            String  @id @default(uuid())
@@ -1004,7 +1004,7 @@ CREATE INDEX ON "Interview"("applicationId");
 Multi-table writes use transactions to ensure consistency:
 
 `	ypescript
-// Creating a job with skills � atomic operation
+// Creating a job with skills — atomic operation
 const job = await prisma.(async (tx) => {
   const created = await tx.job.create({ data: jobData });
 
@@ -1026,7 +1026,7 @@ const job = await prisma.(async (tx) => {
 
 ### Async Job Queue (BullMQ + Redis)
 
-Resume processing is the most expensive operation � it involves file I/O, two LLM calls, and a vector DB upsert. Doing this synchronously would make the API unresponsive for 10-15 seconds.
+Resume processing is the most expensive operation — it involves file I/O, two LLM calls, and a vector DB upsert. Doing this synchronously would make the API unresponsive for 10-15 seconds.
 
 **Solution:** BullMQ job queue backed by Redis (Upstash).
 
@@ -1109,7 +1109,7 @@ export const resumeQueue = new Queue('resume-processing', {
 HireIQ sends transactional emails for every important event in the hiring process.
 
 **Provider:** Gmail SMTP (configured with App Password)
-**Fallback:** Ethereal (fake SMTP for development � emails viewable at ethereal.email)
+**Fallback:** Ethereal (fake SMTP for development — emails viewable at ethereal.email)
 
 #### Email Templates
 
@@ -1146,7 +1146,7 @@ async function getTransporter() {
 
 #### Interview Invitation Email
 
-The most important email � sent when a recruiter schedules an AI interview:
+The most important email — sent when a recruiter schedules an AI interview:
 
 `	ypescript
 const interviewUrl = ${APP_URL}/portal/interview/;
@@ -1162,7 +1162,7 @@ sendEmail({
 });
 `
 
-The email contains a direct link. The candidate clicks it, logs in, and starts the AI interview immediately � no scheduling, no back-and-forth.
+The email contains a direct link. The candidate clicks it, logs in, and starts the AI interview immediately — no scheduling, no back-and-forth.
 
 #### Bias-Safe Rejection Feedback
 
@@ -1191,7 +1191,8 @@ For this college project, resumes are stored on the local filesystem instead of 
 
 `	ypescript
 // Upload: save to disk
-const key = esumes/-.;
+const key = 
+esumes/-.;
 fs.writeFileSync(path.join(UPLOAD_DIR, filename), file);
 
 // Download: served as static files
@@ -1222,26 +1223,26 @@ The API serves the uploads folder as static files via @fastify/static. In produc
 `
 src/
 +-- pages/
-�   +-- auth/          LoginPage, RegisterPage, VerifyEmailPage,
-�   �                  ForgotPasswordPage, ResetPasswordPage
-�   +-- dashboard/     DashboardPage (recruiter home)
-�   +-- jobs/          JobsPage, JobDetailPage, CreateJobModal, EditJobModal
-�   +-- candidates/    CandidatesPage (recruiter view)
-�   +-- interviews/    InterviewsPage (recruiter view)
-�   +-- analytics/     AnalyticsPage
-�   +-- settings/      SettingsPage
-�   +-- candidate/     CandidatePortalPage, CandidateJobsPage,
-�                      CandidateApplicationsPage, CandidateProfilePage,
-�                      CandidateInterviewPage
+¦   +-- auth/          LoginPage, RegisterPage, VerifyEmailPage,
+¦   ¦                  ForgotPasswordPage, ResetPasswordPage
+¦   +-- dashboard/     DashboardPage (recruiter home)
+¦   +-- jobs/          JobsPage, JobDetailPage, CreateJobModal, EditJobModal
+¦   +-- candidates/    CandidatesPage (recruiter view)
+¦   +-- interviews/    InterviewsPage (recruiter view)
+¦   +-- analytics/     AnalyticsPage
+¦   +-- settings/      SettingsPage
+¦   +-- candidate/     CandidatePortalPage, CandidateJobsPage,
+¦                      CandidateApplicationsPage, CandidateProfilePage,
+¦                      CandidateInterviewPage
 +-- components/
-�   +-- ui/            Button, Input, Badge, Card, Modal, Avatar,
-�   �                  ScoreBar, SkillTag, Spinner, EmailVerifyBanner
-�   +-- layout/        Sidebar, PageLayout
-�   +-- candidates/    CandidateDetailPanel
+¦   +-- ui/            Button, Input, Badge, Card, Modal, Avatar,
+¦   ¦                  ScoreBar, SkillTag, Spinner, EmailVerifyBanner
+¦   +-- layout/        Sidebar, PageLayout
+¦   +-- candidates/    CandidateDetailPanel
 +-- stores/
-�   +-- authStore.ts   Zustand store (auth state, persisted to localStorage)
+¦   +-- authStore.ts   Zustand store (auth state, persisted to localStorage)
 +-- lib/
-�   +-- api.ts         All typed API functions (authApi, jobsApi, etc.)
+¦   +-- api.ts         All typed API functions (authApi, jobsApi, etc.)
 +-- types/
     +-- index.ts       Shared TypeScript interfaces
 `
@@ -1495,4 +1496,4 @@ CORS_ORIGIN=http://localhost:5173
 ---
 
 *Built with React 18, Node.js 20, Python 3.11, GPT-4o, Pinecone, PostgreSQL, Redis*
-*HireIQ � College Project 2026*
+*HireIQ — College Project 2026*
