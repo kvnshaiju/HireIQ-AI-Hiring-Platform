@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+
+# Local resume uploads (replaces S3)
+apps/api/uploads/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

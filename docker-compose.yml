@@ -1,0 +1,61 @@
+version: "3.9"
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_USER: hireiq
+      POSTGRES_PASSWORD: hireiq_secret
+      POSTGRES_DB: hireiq
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  ai_service:
+    build: ./apps/ai
+    ports:
+      - "8001:8001"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_INDEX=${PINECONE_INDEX}
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+
+  api:
+    build: ./apps/api
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=postgresql://hireiq:hireiq_secret@postgres:5432/hireiq
+      - REDIS_URL=redis://redis:6379
+      - AI_SERVICE_URL=http://ai_service:8001
+      - JWT_SECRET=${JWT_SECRET}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - S3_BUCKET=${S3_BUCKET}
+    depends_on:
+      - postgres
+      - redis
+      - ai_service
+
+  web:
+    build: ./apps/web
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  redisdata:
